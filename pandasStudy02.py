@@ -81,3 +81,30 @@ df1.loc[1] = new_data # loc[n] -> n: 새로운 행으로 수정(기존 데이터
 print(df1)
 df1.loc[len(df1)] = new_data # len(df1)->모든 행의 갯수-> 마지막 인덱스 + 1
 print(df1)
+
+# 행 삭제하기
+df1 = df1.drop(1) # 인덱스 1 삭제->인덱스 자체가 결번
+print(df1)
+
+# 각종 통계 함수 사용하기
+print("합계:",df1["score"].sum())
+print("평균:",df1["score"].mean())
+print("최고점수:",df1["score"].max())
+print("최저점수:",df1["score"].min())
+print("중앙값:",df1["score"].median())
+print("표준편차:",df1["score"].std())
+print("사분위수:",df1["score"].quantile(0.75)) # 사분위수 75%
+
+print(df1)
+
+# 데이터프레임->csv, xls로 저장하기
+df1.to_csv("df1.csv", index=False, encoding="utf-8")
+
+print("csv 파일 저장 완료!")
+
+df1.to_excel("df1.xlsx", index=False)
+
+print("엑셀 파일 저장 완료!")
+
+df2 = pd.read_excel("df1.xlsx")
+print(df2)
